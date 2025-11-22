@@ -1,0 +1,27 @@
+# @package _global_
+defaults: 
+
+basic_model_student:
+  tokenizer_config_dir: /home/share/huadjyin/home/nemanjaudovic/projects/1student_model/outputs/huggingface_models/NT_V2_50M_MLM_student
+  saved_model_dir: /home/share/huadjyin/home/nemanjaudovic/projects/1student_model/outputs/huggingface_models/NT_V2_50M_MLM_student
+  AutoModel: src/models/esm2--modeling_esm_nt_v2.EsmStudentModelForTokenClassification
+  
+
+
+basic_model_teacher:
+  tokenizer_config_dir: /home/share/huadjyin/home/nemanjaudovic/projects/1student_model/outputs/huggingface_models/NT_V2_500M_ms_MLM
+  saved_model_dir: /home/share/huadjyin/home/nemanjaudovic/projects/1student_model/outputs/huggingface_models/NT_V2_500M_ms_MLM
+  AutoModel: src/models/esm2--modeling_esm_nt_v2.EsmTeacherModelForTokenClassification
+
+
+adapter_path: null
+peft:
+  peft_type: LORA
+  task_type: SEQ_CLS
+  target_modules:
+    - key
+    - query
+    - value
+  modules_to_save:
+    - classifier
+

@@ -1,0 +1,10 @@
+_name_: T2TDataset
+dest_path: /home/share/huadjyin/home/nemanjaudovic/datasets/Homo_sapiens/student_model
+train_split: train
+val_split: val
+test_split: test
+dataset_name: chunks_9999
+max_length: 6_000
+batch_size: 2
+mlm: true 
+seed: 42

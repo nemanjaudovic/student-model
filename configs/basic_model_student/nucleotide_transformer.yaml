@@ -1,0 +1,31 @@
+model_type: nucleotide_transformer
+AutoConfig: src/models/esm2--esm_config.EsmConfig
+AutoModel: src/models/esm2--modeling_esm_nt_v2.EsmStudentModel
+AutoTokenizer: src/tokenizers--tokenization_esm.EsmTokenizer
+tokenizer_config_dir: src/tokenizers/nt
+model_config:
+  hidden_dropout_prob: 0.0
+  hidden_size: 512
+  initializer_range: 0.02
+  intermediate_size: 2048
+  is_folding_model: false
+  layer_norm_eps: 1e-12
+  mask_token_id: 2
+  max_position_embeddings: 2050
+  num_attention_heads: 16
+  num_hidden_layers: 5
+  pad_token_id: 1
+  position_embedding_type: "rotary"
+  tie_word_embeddings: false
+  token_dropout: false
+  torch_dtype: "float32"
+  attn_implementation: eager
+  transformers_version: "4.32.0.dev0"
+  use_cache: false
+  vocab_size: 4107
+  add_bias_fnn: false
+  emb_layer_norm_before: false
+  esmfold_config: null
+  bos_token_id: 5
+  eos_token_id: 4
+  seq_token_id: 6

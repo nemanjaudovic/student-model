@@ -1,0 +1,41 @@
+defaults:
+  - _self_
+  - dataset: t2t_kd2.yaml
+  - experiment: pretrain/kd_pretrain_final.yaml 
+
+paths:
+  output_root: /home/share/huadjyin/home/nemanjaudovic/projects/1student_model/outputs/kd_pretrain_GStudent
+  output_dir: ${paths.output_root}/${wandb.name}
+  logging_dir: ${paths.output_dir}/logs
+
+wandb:
+  api_key: 7c07a1e505af70296d8b9081c32a25ba9392d0e3
+  project: KD
+  group: Pretrain
+  job_type: GStudent_Pretain_normal
+  tags: [ local ]
+  mode: disabled # ['online', 'offline', 'disabled']
+  name: ${wandb.job_type}_${dataset.dataset_name}
+  dir: ${paths.logging_dir}
+
+train:
+  seed: 42
+  do_train: true
+  do_eval: true
+  do_test: false
+  overwrite_output_dir: true
+  batch_size: 1
+  num_train_epochs: 3
+  learning_rate: 0.0001
+  resume_from_checkpoint: null
+  warmup_ratio: 0.02
+  gradient_accumulation_steps: 1
+  eval_steps: 20
+  log_steps: 10
+  ppo_epochs: 4
+  ppo_clip: 0.2
+  loss_T: 4
+
+
+  
+

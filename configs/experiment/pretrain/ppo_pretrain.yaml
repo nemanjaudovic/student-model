@@ -1,0 +1,38 @@
+# @package _global_
+defaults: 
+  - _self_
+
+train:
+  seed: 42
+  do_train: true
+  do_eval: true
+  do_test: false
+  overwrite_output_dir: true
+  batch_size: 1
+  num_train_epochs: 33
+  learning_rate: 0.0001
+  resume_from_checkpoint: null
+  warmup_ratio: 0.05
+  gradient_accumulation_steps: 16
+  eval_steps: 100
+  log_steps: 40
+  ppo_epochs: 4
+  ppo_clip: 0.2
+  loss_T: 5
+  ppo_lr: 0.00001
+
+dataset:
+  mlm: true
+  batch_size: ${train.batch_size}
+  max_length: 6000
+
+
+wandb:
+  api_key: 7c07a1e505af70296d8b9081c32a25ba9392d0e3
+  project: KD
+  group: Pretrain
+  job_type: GStudent_Pretain_kd_final
+  tags: [ local ]
+  mode: offline # ['online', 'offline', 'disabled']
+  name: ${wandb.job_type}_${dataset.dataset_name}
+  dir: ${paths.logging_dir}
